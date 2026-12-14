@@ -1,0 +1,14 @@
+services:
+  # Producción local:  docker compose up --build web   -> http://localhost:8080
+  web:
+    build: { context: ., target: prod }
+    ports: ["8080:80"]
+
+  # Desarrollo con hot reload:  docker compose --profile dev up --build dev  -> http://localhost:5173
+  dev:
+    profiles: ["dev"]
+    build: { context: ., target: dev }
+    ports: ["5173:5173"]
+    volumes:
+      - ./:/app
+      - /app/node_modules
