@@ -7,6 +7,7 @@ import ComprasPage from './pages/compras/ComprasPage'
 import CargaComprobante from './pages/compras/CargaComprobante'
 import NuevoPago from './pages/compras/NuevoPago'
 import VentasPage from './pages/ventas/VentasPage'
+import StockPage from './pages/stock/StockPage'
 
 const Pronto = ({ name }: { name: string }) => (
   <div className="card card-pad"><h1>{name}</h1><p className="muted">Pantalla pendiente de diseño en Figma.</p></div>
@@ -24,7 +25,8 @@ export default function App() {
           <Route path="compras/nuevo" element={<CargaComprobante />} />
           <Route path="compras/pagos/nuevo" element={<NuevoPago />} />
           <Route path="ventas" element={<VentasPage />} />
-          {['stock', 'caja', 'bancos', 'reportes'].map((p) => (
+          <Route path="stock" element={<StockPage />} />
+          {['caja', 'bancos', 'reportes'].map((p) => (
             <Route key={p} path={p} element={<Pronto name={p[0].toUpperCase() + p.slice(1)} />} />
           ))}
         </Route>
