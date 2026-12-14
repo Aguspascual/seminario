@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Chip, DataTable, Modal, Tabs } from '../../components/ui'
+import { Chip, ConfirmModal, DataTable, ExportButton, Tabs } from '../../components/ui'
 import { exportCsv, fmtDate, fmtMoney } from '../../lib/format'
 import { anularComprobante, anularPago, comprobantes, estadoPago, marcarSinFactura, nombreComprobante, pagos, proveedoresActivos, saldoDe, TIPOS, mediosDePago, type Comprobante, type Pago } from '../../data/compras'
 
@@ -31,15 +31,15 @@ function Comprobantes() {
   const rows = cs.filter((c) => (!prov || c.proveedor === prov) && (!tipo || c.tipo === tipo) && (!periodo || mes(c.fecha) === periodo) && (!est || estadoPago(c) === est))
   return (
     <div className="card">
-      <div className="filters" style={{ justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+      <div className="filters between">
+        <div className="group">
           <select className="select" value={prov} onChange={(e) => setProv(e.target.value)} aria-label="Proveedor"><option value="">Proveedor: Todos</option>{proveedoresActivos().map((p) => <option key={p}>{p}</option>)}</select>
           <select className="select" value={tipo} onChange={(e) => setTipo(e.target.value)} aria-label="Tipo"><option value="">Tipo: Todos</option>{TIPOS.map((p) => <option key={p}>{p}</option>)}</select>
           <input className="input" type="month" value={periodo} onChange={(e) => setPeriodo(e.target.value)} aria-label="Período" />
           <select className="select" value={est} onChange={(e) => setEst(e.target.value)} aria-label="Estado de pago"><option value="">Estado de pago: Todos</option>{['Borrador', 'Pendiente', 'Pago parcial', 'Pagado', 'Facturado', 'Anulado'].map((p) => <option key={p}>{p}</option>)}</select>
         </div>
         <div className="actions">
-          <button className="btn secondary" onClick={() => exportCsv('Comprobantes', ['Fecha', 'Proveedor', 'Tipo', 'Número', 'Total', 'Saldo', 'Vencimiento', 'Estado de pago'], rows.map((c) => [fmtDate(c.fecha), c.proveedor, c.tipo, c.numero, c.total, saldoDe(c), fmtDate(c.vencimiento), estadoPago(c)]))}>Exportar a Excel</button>
+          <ExportButton onClick={() => exportCsv('Comprobantes', ['Fecha', 'Proveedor', 'Tipo', 'Número', 'Total', 'Saldo', 'Vencimiento', 'Estado de pago'], rows.map((c) => [fmtDate(c.fecha), c.proveedor, c.tipo, c.numero, c.total, saldoDe(c), fmtDate(c.vencimiento), estadoPago(c)]))} />
           <button className="btn" onClick={() => nav('/compras/nuevo')}>Nuevo comprobante</button>
         </div>
       </div>
@@ -56,10 +56,9 @@ function Comprobantes() {
           </div>) },
       ]} />
       {anular && (
-        <Modal title="Anular comprobante" onClose={() => setAnular(null)}>
+        <ConfirmModal title="Anular comprobante" confirmLabel="Anular comprobante" onClose={() => setAnular(null)} onConfirm={() => { anularComprobante(anular.id); setAnular(null) }}>
           <p>¿Anular <b>{nombreComprobante(anular)}</b> de {anular.proveedor} por {fmtMoney(anular.total)}? Se revierte la deuda y el ingreso de stock.</p>
-          <div className="footer-bar"><button className="btn secondary" onClick={() => setAnular(null)}>Cancelar</button><button className="btn danger" onClick={() => { anularComprobante(anular.id); setAnular(null) }}>Anular comprobante</button></div>
-        </Modal>
+        </ConfirmModal>
       )}
     </div>
   )
@@ -74,14 +73,14 @@ function Pagos() {
   const detalle = (p: Pago) => p.imputaciones.map((i) => { const c = cs.find((x) => x.id === i.comprobanteId); return c ? nombreComprobante(c) : i.comprobanteId }).join(', ')
   return (
     <div className="card">
-      <div className="filters" style={{ justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+      <div className="filters between">
+        <div className="group">
           <select className="select" value={prov} onChange={(e) => setProv(e.target.value)} aria-label="Proveedor"><option value="">Proveedor: Todos</option>{proveedoresActivos().map((p) => <option key={p}>{p}</option>)}</select>
           <select className="select" value={medio} onChange={(e) => setMedio(e.target.value)} aria-label="Medio de pago"><option value="">Medio de pago: Todos</option>{mediosDePago().map((p) => <option key={p}>{p}</option>)}</select>
           <input className="input" type="month" value={periodo} onChange={(e) => setPeriodo(e.target.value)} aria-label="Período" />
         </div>
         <div className="actions">
-          <button className="btn secondary" onClick={() => exportCsv('Pagos', ['Fecha', 'Proveedor', 'Medio de pago', 'Importe', 'Comprobantes cancelados'], rows.map((p) => [fmtDate(p.fecha), p.proveedor, p.medio, p.importe, detalle(p)]))}>Exportar a Excel</button>
+          <ExportButton onClick={() => exportCsv('Pagos', ['Fecha', 'Proveedor', 'Medio de pago', 'Importe', 'Comprobantes cancelados'], rows.map((p) => [fmtDate(p.fecha), p.proveedor, p.medio, p.importe, detalle(p)]))} />
           <button className="btn" onClick={() => nav('/compras/pagos/nuevo')}>Nuevo pago</button>
         </div>
       </div>
@@ -91,10 +90,9 @@ function Pagos() {
         { header: '', render: (p) => (p.anulado ? <Chip tone="error">Anulado</Chip> : <button className="btn danger small" onClick={() => setAnular(p)}>Anular</button>) },
       ]} />
       {anular && (
-        <Modal title="Anular pago" onClose={() => setAnular(null)}>
+        <ConfirmModal title="Anular pago" confirmLabel="Anular pago" onClose={() => setAnular(null)} onConfirm={() => { anularPago(anular.id); setAnular(null) }}>
           <p>¿Anular el pago de {fmtMoney(anular.importe)} a <b>{anular.proveedor}</b>? La deuda de los comprobantes vuelve a su saldo anterior y se revierte el egreso en {anular.medio}.</p>
-          <div className="footer-bar"><button className="btn secondary" onClick={() => setAnular(null)}>Cancelar</button><button className="btn danger" onClick={() => { anularPago(anular.id); setAnular(null) }}>Anular pago</button></div>
-        </Modal>
+        </ConfirmModal>
       )}
     </div>
   )
@@ -117,9 +115,9 @@ function CuentaCorriente() {
   return (
     <>
       <div className="card">
-        <div className="filters" style={{ justifyContent: 'space-between' }}>
+        <div className="filters between">
           <select className="select" value={prov} onChange={(e) => setProv(e.target.value)} aria-label="Proveedor">{provs.map((p) => <option key={p} value={p}>Proveedor: {p}</option>)}</select>
-          <button className="btn secondary" onClick={() => exportCsv(`Cuenta corriente ${prov}`, ['Fecha', 'Concepto', 'Comprobante', 'Debe', 'Haber', 'Saldo acumulado'], conSaldo.map((m) => [fmtDate(m.fecha), m.concepto, m.comp, m.debe, m.haber, m.saldo]))}>Exportar a Excel</button>
+          <ExportButton onClick={() => exportCsv(`Cuenta corriente ${prov}`, ['Fecha', 'Concepto', 'Comprobante', 'Debe', 'Haber', 'Saldo acumulado'], conSaldo.map((m) => [fmtDate(m.fecha), m.concepto, m.comp, m.debe, m.haber, m.saldo]))} />
         </div>
         <DataTable rowKey={(m) => m.fecha + m.comp + m.concepto + m.haber} rows={conSaldo} empty="Sin movimientos" columns={[
           { header: 'Fecha', render: (m) => fmtDate(m.fecha) }, { header: 'Concepto', render: (m) => m.concepto }, { header: 'Comprobante', render: (m) => m.comp },

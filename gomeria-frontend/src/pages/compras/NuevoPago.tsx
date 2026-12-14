@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Chip, Field } from '../../components/ui'
+import { Chip, ErrorNote, Field } from '../../components/ui'
 import { fmtDate, fmtMoney, round2, today } from '../../lib/format'
 import { comprobantes, mediosDePago, nombreComprobante, proveedoresActivos, registrarPago, saldoDe } from '../../data/compras'
 
@@ -66,7 +66,7 @@ export default function NuevoPago() {
             </tbody>
           </table></div>
         )}
-        {error && <div className="note" style={{ margin: 16, background: '#fbe4e1', color: 'var(--error)' }}>{error}</div>}
+        {error && <ErrorNote>{error}</ErrorNote>}
       </div>
       <div className="footer-bar"><button className="btn secondary" onClick={() => nav('/compras')}>Cancelar</button><button className="btn" onClick={registrar} disabled={pendientes.length === 0}>Registrar pago</button></div>
     </>

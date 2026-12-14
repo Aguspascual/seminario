@@ -1,7 +1,7 @@
 # La Gomería · Frontend (React 19)
 
 Back office de Compras y Stock. Solo frontend, con datos simulados en memoria (sin backend).
-Pantallas implementadas desde el Figma: **Maestros**, **Recetas** y **Compras**. El resto del menú tiene pantalla provisoria.
+Pantallas: **Maestros**, **Recetas**, **Compras** (desde el Figma) y **Ventas** (importar Excel o planilla propia, carga manual, productos sin receta). El resto del menú tiene pantalla provisoria.
 
 ## Docker
 ```bash

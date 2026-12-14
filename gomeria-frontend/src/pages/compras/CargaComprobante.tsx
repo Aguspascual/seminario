@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Field } from '../../components/ui'
+import { ErrorNote, Field } from '../../components/ui'
 import { fmtMoney, fmtNum, today } from '../../lib/format'
 import { insumos } from '../../data/maestros'
 import { calcular, comprobantes, guardarComprobante, mediosDePago, nombreComprobante, proveedoresActivos, TIPOS, type Comprobante, type RenglonCompra, type Tipo } from '../../data/compras'
@@ -70,7 +70,7 @@ export default function CargaComprobante() {
           <button className="btn" onClick={() => enviar('Confirmado')}>Confirmar e ingresar stock</button>
         </div>
       </div>
-      {errors.length > 0 && <div className="note" style={{ background: '#fbe4e1', color: 'var(--error)' }}>{errors.map((m) => <div key={m}>{m}</div>)}</div>}
+      {errors.length > 0 && <ErrorNote>{errors.map((m) => <div key={m}>{m}</div>)}</ErrorNote>}
 
       <div className="card card-pad">
         <h2>Cabecera</h2>

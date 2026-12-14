@@ -57,8 +57,8 @@ function MaestroView({ tab }: { tab: Tab }) {
 
   return (
     <div className="card">
-      <div className="filters" style={{ justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+      <div className="filters between">
+        <div className="group">
           <input className="input" placeholder={cfg.search} value={q} onChange={(e) => setQ(e.target.value)} aria-label={cfg.search} />
           <select className="select" value={estado} onChange={(e) => setEstado(e.target.value)} aria-label="Estado">
             {['Todos', 'Activo', 'Inactivo'].map((o) => <option key={o} value={o}>Estado: {o}</option>)}

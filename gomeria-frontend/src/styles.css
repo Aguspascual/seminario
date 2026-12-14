@@ -85,3 +85,15 @@ h2 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
   .topbar { padding: 0 16px; gap: 12px; }
   .veil { padding: 24px 12px; }
 }
+
+.filters.between { justify-content: space-between; }
+.group { display: flex; gap: 12px; flex-wrap: wrap; }
+.note.error { background: #fbe4e1; color: var(--error); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.stat { background: var(--subtle); border: 1px solid var(--divider); border-radius: 8px; padding: 14px 16px; }
+.stat b { display: block; font-size: 24px; font-weight: 800; }
+.stat span { color: var(--text-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.stat.warn b { color: var(--warning); }
+.drop { border: 2px dashed var(--divider); border-radius: 10px; padding: 28px; text-align: center; background: var(--subtle); }
+.radio { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+.section-title { padding: 16px 20px 0; }

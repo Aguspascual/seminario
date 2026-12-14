@@ -65,3 +65,37 @@ export function DataTable<T>({ columns, rows, rowKey, empty = 'Sin resultados' }
     </div>
   )
 }
+
+export function ErrorNote({ children }: { children: ReactNode }) {
+  return <div className="note error" role="alert">{children}</div>
+}
+
+/** Barra de filtros (izquierda) + acciones (derecha). */
+export function FilterBar({ filters, actions }: { filters?: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="filters between">
+      <div className="group">{filters}</div>
+      <div className="actions">{actions}</div>
+    </div>
+  )
+}
+
+export function ConfirmModal({ title, confirmLabel, onConfirm, onClose, children }: { title: string; confirmLabel: string; onConfirm: () => void; onClose: () => void; children: ReactNode }) {
+  return (
+    <Modal title={title} onClose={onClose}>
+      {children}
+      <div className="footer-bar">
+        <button className="btn secondary" onClick={onClose}>Cancelar</button>
+        <button className="btn danger" onClick={onConfirm}>{confirmLabel}</button>
+      </div>
+    </Modal>
+  )
+}
+
+export function ExportButton({ onClick }: { onClick: () => void }) {
+  return <button className="btn secondary" onClick={onClick}>Exportar a Excel</button>
+}
+
+export function Stat({ label, value, warn }: { label: string; value: ReactNode; warn?: boolean }) {
+  return <div className={`stat ${warn ? 'warn' : ''}`}><b>{value}</b><span>{label}</span></div>
+}

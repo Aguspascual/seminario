@@ -49,8 +49,8 @@ export default function RecetasPage() {
     <>
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
       <div className="card">
-        <div className="filters" style={{ justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <div className="filters between">
+          <div className="group">
             <input className="input" placeholder={tab === 'Recetas' ? 'Buscar por SKU o producto' : 'Buscar sub-receta'} value={q} onChange={(e) => setQ(e.target.value)} />
             <select className="select" value={estado} onChange={(e) => setEstado(e.target.value)}>
               {['Todos', 'Con receta', 'Sin receta'].map((o) => <option key={o} value={o}>Estado: {o}</option>)}

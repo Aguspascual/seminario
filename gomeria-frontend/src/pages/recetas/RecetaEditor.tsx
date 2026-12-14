@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Chip, DataTable, Field } from '../../components/ui'
+import { Chip, DataTable, ErrorNote, Field } from '../../components/ui'
 import { exportCsv, fmtDate, fmtMoney, fmtNum, today } from '../../lib/format'
 import { insumos } from '../../data/maestros'
 import { bruta, costoReceta, costoUnit, nombreDe, recetas, unidadDe, vigente, type Linea, type Receta } from '../../data/recetas'
@@ -82,7 +82,7 @@ function Editor({ receta }: { receta: Receta }) {
       </div>
 
       <div className="card">
-        <div className="filters" style={{ justifyContent: 'space-between' }}>
+        <div className="filters between">
           <h2 style={{ margin: 0 }}>Renglones</h2>
           <button className="btn secondary" onClick={() => exportCsv(receta.nombre, ['Insumo', 'Cantidad neta', 'Unidad', '% merma', 'Cantidad bruta', 'Costo unitario', 'Costo'], lineas.map((l) => [nombreDe(l.ref), l.neta, unidadDe(l.ref), l.merma, bruta(l), costoUnit(l.ref), bruta(l) * costoUnit(l.ref)]))}>Exportar a Excel</button>
         </div>
@@ -115,7 +115,7 @@ function Editor({ receta }: { receta: Receta }) {
           </table>
         </div>
         <p className="muted" style={{ padding: '0 20px 12px' }}>Cantidad bruta = cantidad neta ÷ (1 − % merma). El costo se calcula con el último costo de cada insumo.</p>
-        {error && <div className="note" style={{ margin: '0 20px 16px', background: '#fbe4e1', color: 'var(--error)' }}>{error}</div>}
+        {error && <ErrorNote>{error}</ErrorNote>}
       </div>
 
       <div className="footer-bar">
